@@ -11,61 +11,56 @@
 <body>
     <main>
         <h1><a href="index.html" target="_self">Biblioteca Digital</a></h1>
-         <hr> 
-        <!--
-         <h2>Ingeniería</h2>
-            <ul>
-            <li>Análisis de la Información
-            </ul>
-            <hr>
-        <h2>Contaduría Pública</h2>
-            <ul>
-            <li>Humanidades I</li>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Metodología</a>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Seminario de titulación</a>
-            </ul>
-            <hr>
-        <h2>Psicología</h2>
-            <ul>
-            <li>Redacción de textos académicos
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Metodología I</a>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Metolología II</a>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Seminario de Tesis I</a>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Seminario de Tesis II</a>
-            </ul>
-            <hr>
-        <h2>Administración</h2>
-            <ul>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Metodología de la investigación</a></li>
-            </ul>
         <hr>
-        <h2>Arquitectura</h2>
-            <ul>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Metodología I</a>
-            </ul>
-            <hr> 
-        <h2>Lenguas Extranjeras</h2> -->
-            <ul>
+        <p class="buscador">
+            <label for="buscar-asignatura">Buscar asignatura</label>
+            <input type="search" id="buscar-asignatura" placeholder="Escribe el nombre de la asignatura…" autocomplete="off">
+        </p>
+        <h2>Lenguas Extranjeras</h2>
+        <ul class="asignaturas" id="lista-asignaturas">
             <li><a href="pages/lengextr_aprend_ense_atraves_internet.html" target="_self" rel="next">Aprendizaje y enseñanza a través de internet</a></li>
-            <li>Diseño de materiales
+            <li>Diseño de materiales</li>
             <li><a href="pages/lengextr_comunic_intercult.html" target="_self" rel="next">Comunicación Intercultural</a></li>
-            <li><a href="pages/lengextr_epistem.html" target="_self" rel="next">Epistemología</a>
-            <li><a href ="pages/lengextr_lexico_diccionario.html" target="_self" rel="next">Estructura de léxico y diccionarios</a></li>    
-            <li><a href="pages/lengextr_etimologiasgrecolatinas.html" target="_self" rel="next">Etimologías Grecolatinas (I y II)</a>
-            <li><a href="pages/lengextr_frances1.html" target="_self" rel="next">Francés</a>
-            <li><a href ="pages/lengextr_hermen.html" target="_self" rel="next">Hermenéutica</a>
-            <li><a href ="pages/lengextr_historia_cultura_fr.html" target="_self" rel="next">Historia de la cultura francesa</a>
-            <li><a href ="pages/lengextr_hist_cult_ingl.html" target="_self" rel="next">Historia de la cultura inglesa</a>
-            <li>Historia de la Lengua Española
-            <li><a href ="pages/lengextr_morfologiasintaxis.html" target="_self" rel="next">Morfología y Sintaxis</a>
-            <li><a href ="pages/lengextr_port1.html" target="_self" rel="next">Portugués I y II</a>
-            <li><a href ="pages/lengextr_semantica.html" target="_self" rel="next">Semántica</a>
-            <li><a href="pages/lengextr_semiologia.html" target="_self" rel="next">Semiología (Semiótica)</a>
-            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Seminario de tesis I</a>
-            <li><a href="pages/lengextr_taller_traduccion.html" target="_self" rel="next">Taller de traducción de textos científico-técnicos</a>
-            </ul>
+            <li><a href="pages/lengextr_epistem.html" target="_self" rel="next">Epistemología</a></li>
+            <li><a href="pages/lengextr_lexico_diccionario.html" target="_self" rel="next">Estructura de léxico y diccionarios</a></li>
+            <li><a href="pages/lengextr_etimologiasgrecolatinas.html" target="_self" rel="next">Etimologías Grecolatinas (I y II)</a></li>
+            <li><a href="pages/lengextr_frances1.html" target="_self" rel="next">Francés</a></li>
+            <li><a href="pages/lengextr_hermen.html" target="_self" rel="next">Hermenéutica</a></li>
+            <li><a href="pages/lengextr_historia_cultura_fr.html" target="_self" rel="next">Historia de la cultura francesa</a></li>
+            <li><a href="pages/lengextr_hist_cult_ingl.html" target="_self" rel="next">Historia de la cultura inglesa</a></li>
+            <li>Historia de la Lengua Española</li>
+            <li><a href="pages/lengextr_morfologiasintaxis.html" target="_self" rel="next">Morfología y Sintaxis</a></li>
+            <li><a href="pages/lengextr_port1.html" target="_self" rel="next">Portugués I y II</a></li>
+            <li><a href="pages/lengextr_semantica.html" target="_self" rel="next">Semántica</a></li>
+            <li><a href="pages/lengextr_semiologia.html" target="_self" rel="next">Semiología (Semiótica)</a></li>
+            <li><a href="pages/metodol_seminario.html" target="_self" rel="next">Seminario de tesis I</a></li>
+            <li><a href="pages/lengextr_taller_traduccion.html" target="_self" rel="next">Taller de traducción de textos científico-técnicos</a></li>
+        </ul>
+        <p id="sin-resultados" hidden>No se encontró ninguna asignatura con ese nombre.</p>
         <hr>
         <h3 id="walace"><a href="pages/walaceaguiar.html" target="_self" rel="next">Prof.: Walace Aguiar</a></h3>
     </main>
+    <script>
+        (function () {
+            var input = document.getElementById('buscar-asignatura');
+            var items = document.querySelectorAll('#lista-asignaturas li');
+            var sinResultados = document.getElementById('sin-resultados');
+
+            function normalizar(texto) {
+                return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            }
+
+            input.addEventListener('input', function () {
+                var busqueda = normalizar(input.value.trim());
+                var visibles = 0;
+                items.forEach(function (item) {
+                    var coincide = normalizar(item.textContent).indexOf(busqueda) !== -1;
+                    item.hidden = !coincide;
+                    if (coincide) { visibles++; }
+                });
+                sinResultados.hidden = visibles !== 0;
+            });
+        })();
+    </script>
 </body>
 </html>
